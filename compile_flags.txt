@@ -1,0 +1,12 @@
+# 由 DSH 生成的 clangd 编译参数（只给编辑器的代码分析用，Makefile / gcc 都不读这个文件）
+# 与 Makefile 里的 CFLAGS 保持一致：-std=c11 -Wall -Wextra -Iinclude
+-std=c11
+-Wall
+-Wextra
+-ID:/c++/C_LISP/include
+
+# tui.c 需要 ncursesw，等价于 Makefile 里 pkg-config --cflags ncursesw 的结果
+# （ncurses 的头文件装在 ucrt64/include/ncursesw 而不是 ucrt64/include，
+#  所以不写这行就会报 'ncurses.h' file not found）
+-DNCURSES_WIDECHAR
+-ID:/c++/MSYS2/ucrt64/include/ncursesw

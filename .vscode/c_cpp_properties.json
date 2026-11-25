@@ -1,0 +1,17 @@
+{
+  "configurations": [
+    {
+      "name": "MSYS2-UCRT64",
+      "includePath": [
+        "${workspaceFolder}/include",
+        "D:/c++/MSYS2/ucrt64/include",
+        "D:/c++/MSYS2/ucrt64/include/ncursesw"
+      ],
+      "defines": ["NCURSES_WIDECHAR"],
+      "compilerPath": "D:/c++/MSYS2/ucrt64/bin/gcc.exe",
+      "cStandard": "c11",
+      "intelliSenseMode": "windows-gcc-x64"
+    }
+  ],
+  "version": 4
+}

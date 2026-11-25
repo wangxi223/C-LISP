@@ -1,0 +1,17 @@
+flowchart TD
+    Start(["eval(form, env)"]) --> Type{"form 类型?"}
+    Type -- "L_NIL / L_NUM / L_STR" --> RetSelf["自求值：直接返回 form"]
+    Type -- "L_SYM" --> Lookup{"env_get(env, name) 找到?"}
+    Lookup -- 否 --> ErrSym["lisp_set_error: 未定义符号，返回 NULL"]
+    Lookup -- 是 --> RetBind["返回绑定的 Value*"]
+    Type -- "L_CONS" --> Head{"car 是特殊形式?"}
+    Head -- quote --> DoQuote["原样返回第二项，不求值"]
+    Head -- if --> DoIf["先 eval 条件；非 nil 求值 then，否则求值 else"]
+    Head -- define --> DoDef["变量定义或 (define (f x) ...) 脱糖为闭包，env_def 写入"]
+    Head -- lambda --> DoLam["捕获当前 env，v_lambda 构造闭包"]
+    Head -- begin --> DoBeg["依次 eval 每项，返回最后一项结果（空则 nil）"]
+    Head -- 否 --> Call["eval(car) 得 fn，eval_list(cdr) 得实参链"]
+    Call --> ApplyType{"apply(fn, args): fn 类型?"}
+    ApplyType -- "L_BUILTIN" --> DoBI["直接调用 C 函数指针 fn->u.builtin(args)"]
+    ApplyType -- "L_LAMBDA" --> DoClo["env_new(fn->env) → 形参实参配对绑定 → do_begin(body)"]
+    ApplyType -- 其他 --> ErrCall["lisp_set_error: 非可调用函数，返回 NULL"]

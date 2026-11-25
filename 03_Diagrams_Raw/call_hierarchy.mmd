@@ -1,0 +1,25 @@
+graph TD
+    Main["main / tui: REPL 主循环"] --> Reg["register_builtins: 注册 12 个内置函数与 t/nil"]
+    Main --> Read["read_form: 源码字符串 → AST"]
+    Main --> Eval["eval: AST + Env → Value"]
+    Main --> Print["print_value / value_to_string: Value → 文本"]
+
+    Read --> Tok["词法: skip_ws / read_number / read_string / read_symbol"]
+    Read --> Parse["递归下降: read_list 遇 '(' 递归构造 cons 链"]
+
+    Eval --> Lookup["env_get: 沿 parent 链查符号绑定"]
+    Eval --> Special["特殊形式: quote / if / define / lambda / begin"]
+    Eval --> EvalList["eval_list: 逐个求值实参链表"]
+    Eval --> Apply["apply: 统一分派 L_BUILTIN 与 L_LAMBDA"]
+
+    Apply --> Builtin["内置函数: + - * / = < > cons car cdr list null?"]
+    Apply --> Closure["词法闭包: env_new(fn->env) → 绑形参 → do_begin"]
+
+    subgraph 支撑层
+      Val["value.c: v_num / v_cons / v_lambda / v_builtin / 错误通道"]
+      EnvM["env.c: env_new / env_def / env_get"]
+    end
+    Parse --> Val
+    Eval --> EnvM
+    Reg --> EnvM
+    Reg --> Val

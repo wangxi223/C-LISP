@@ -1,0 +1,47 @@
+{
+  "version": "2.0.0",
+  "options": {
+    "cwd": "${workspaceFolder}",
+    "env": {
+      "PATH": "D:\\c++\\MSYS2\\ucrt64\\bin;${env:PATH}"
+    }
+  },
+  "tasks": [
+    {
+      "label": "build-cli",
+      "type": "shell",
+      "command": "mingw32-make",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": ["$gcc"],
+      "detail": "编译行模式 REPL (bin/lispi.exe)"
+    },
+    {
+      "label": "build-tui",
+      "type": "shell",
+      "command": "mingw32-make",
+      "args": ["tui"],
+      "group": "build",
+      "problemMatcher": ["$gcc"],
+      "detail": "编译全屏 ncurses TUI (bin/lispi-tui.exe)"
+    },
+    {
+      "label": "run-tui",
+      "type": "shell",
+      "command": "${workspaceFolder}\\bin\\lispi-tui.exe",
+      "dependsOn": "build-tui",
+      "problemMatcher": [],
+      "detail": "编译并运行全屏 TUI"
+    },
+    {
+      "label": "clean",
+      "type": "shell",
+      "command": "mingw32-make",
+      "args": ["clean"],
+      "problemMatcher": [],
+      "detail": "清理 build/ 与 bin/"
+    }
+  ]
+}

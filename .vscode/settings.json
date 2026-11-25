@@ -1,0 +1,6 @@
+{
+  "files.encoding": "utf8",
+  "terminal.integrated.env.windows": {
+    "PATH": "D:\\c++\\MSYS2\\ucrt64\\bin;${env:PATH}"
+  }
+}
